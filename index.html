@@ -1,0 +1,994 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solana Green Energy - Utility-scale solar power plants for industrial and commercial consumers in India">
+    <title>Solana Green Energy - Solar Power Solutions</title>
+    
+    <style>
+        :root {
+            --color-primary: #0066CC;
+            --color-secondary: #2D5016;
+            --color-text: #1a1a1a;
+            --color-text-light: #666;
+            --color-bg-light: #f8f9fa;
+            --color-bg-lighter: #f0f4ff;
+            --color-bg-white: #ffffff;
+            --color-border: #e0e0e0;
+        }
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        html {
+            scroll-behavior: smooth;
+        }
+ 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-bg-white);
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+        }
+ 
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+ 
+        @keyframes ripple {
+            from {
+                transform: scale(0);
+                opacity: 1;
+            }
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+ 
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+            color: var(--color-secondary);
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            color: var(--color-text);
+        }
+ 
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+ 
+        .highlight {
+            color: var(--color-secondary);
+            font-weight: 600;
+        }
+ 
+        .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            background-color: var(--color-primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+ 
+        .btn:hover {
+            background-color: #0052a3;
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.3);
+            transform: translateY(-3px);
+        }
+ 
+        .btn:active {
+            transform: scale(0.98);
+        }
+ 
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 16px;
+            width: 100%;
+        }
+ 
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--color-bg-white);
+            border-bottom: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+        }
+ 
+        .navbar.scrolled {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+ 
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+ 
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+ 
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+ 
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text);
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+ 
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+ 
+        .nav-link:hover {
+            color: var(--color-primary);
+        }
+ 
+        .nav-link:hover::after {
+            width: 100%;
+        }
+ 
+        .nav-link.active {
+            color: var(--color-primary);
+        }
+ 
+        .nav-link.active::after {
+            width: 100%;
+        }
+ 
+        .hero {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, var(--color-bg-lighter) 0%, var(--color-bg-white) 100%);
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+ 
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+ 
+        .hero h1 {
+            margin-bottom: 1.5rem;
+        }
+ 
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 2rem;
+            animation: slideUp 0.6s ease-out 0.1s both;
+        }
+ 
+        .hero .btn {
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+ 
+        .section {
+            padding: 80px 2rem;
+            background-color: var(--color-bg-white);
+        }
+ 
+        .section-light {
+            background-color: var(--color-bg-light);
+        }
+ 
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+ 
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+ 
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+ 
+        .about-content {
+            padding: 1.5rem;
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        .about-content p {
+            margin-bottom: 1.25rem;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+ 
+        .mission-box {
+            background: var(--color-bg-lighter);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-primary);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        .mission-box:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+ 
+        .mission-box h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+ 
+        .team-section-divider {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--color-border);
+        }
+ 
+        .team-subheading {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 28px;
+            color: var(--color-secondary);
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+ 
+        .team-member {
+            background: var(--color-bg-light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        .team-member:hover {
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.12);
+            background-color: var(--color-bg-white);
+            transform: translateY(-6px);
+        }
+ 
+        .team-image {
+            margin-bottom: 1.5rem;
+        }
+ 
+        .placeholder-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+ 
+        .team-member:hover .placeholder-avatar {
+            transform: scale(1.1);
+        }
+ 
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+ 
+        .team-member .role {
+            color: var(--color-secondary);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 1rem;
+        }
+ 
+        .team-member p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+ 
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+ 
+        .why-card {
+            background: var(--color-bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 3px solid var(--color-primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        .why-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.12);
+            transform: translateY(-4px);
+        }
+ 
+        .card-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-primary);
+            opacity: 0.2;
+            margin-bottom: 0.5rem;
+        }
+ 
+        .why-card h3 {
+            margin-bottom: 1rem;
+            color: var(--color-secondary);
+        }
+ 
+        .why-card p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+ 
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+ 
+        .service-card {
+            background: var(--color-bg-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        .service-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.12);
+            border-color: var(--color-primary);
+            transform: translateY(-6px);
+        }
+ 
+        .service-icon {
+            font-size: 36px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+ 
+        .service-card:hover .service-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+ 
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--color-secondary);
+        }
+ 
+        .service-card p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+ 
+        .project-showcase {
+            background: var(--color-bg-lighter);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            animation: slideUp 0.6s ease-out;
+        }
+ 
+        .project-header h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-size: 24px;
+        }
+ 
+        .project-header p {
+            margin-bottom: 2rem;
+            font-size: 15px;
+        }
+ 
+        .project-highlights {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+ 
+        .highlight-item {
+            background: var(--color-bg-white);
+            padding: 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+ 
+        .highlight-item:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+            border-color: var(--color-primary);
+        }
+ 
+        .highlight-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+ 
+        .highlight-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+ 
+        .contact-intro {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+ 
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+ 
+        .contact-form {
+            background: var(--color-bg-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+ 
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+ 
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        .form-group:has(textarea) {
+            grid-column: 1 / -1;
+        }
+ 
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+ 
+        .required {
+            color: #e74c3c;
+        }
+ 
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 14px;
+            font-size: 14px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background-color: var(--color-bg-white);
+            color: var(--color-text);
+        }
+ 
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+            background-color: var(--color-bg-lighter);
+            transform: scale(1.01);
+        }
+ 
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #aaa;
+        }
+ 
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+ 
+        .form-note {
+            font-size: 12px;
+            color: var(--color-text-light);
+            margin-top: 1rem;
+            text-align: center;
+        }
+ 
+        .contact-info {
+            background: var(--color-bg-light);
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+ 
+        .contact-info h3 {
+            margin-bottom: 2rem;
+            color: var(--color-primary);
+        }
+ 
+        .info-item {
+            margin-bottom: 2rem;
+        }
+ 
+        .info-item strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+ 
+        .info-item p {
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+ 
+        .info-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+ 
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+ 
+        .footer {
+            background-color: #f5f5f5;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+        }
+ 
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+ 
+        .footer p {
+            font-size: 13px;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-light);
+        }
+ 
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            h2 { font-size: 26px; }
+            p { font-size: 15px; }
+            .nav-menu { gap: 1.5rem; }
+            .nav-link { font-size: 13px; }
+            .hero { padding: 60px 1.5rem; min-height: 400px; }
+            .section { padding: 60px 1.5rem; }
+            .about-grid, .why-grid, .team-grid, .services-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .project-highlights { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .btn { padding: 12px 24px; font-size: 14px; }
+            .btn-large { padding: 14px 32px; font-size: 15px; }
+        }
+ 
+        @media (max-width: 480px) {
+            h1 { font-size: 24px; }
+            h2 { font-size: 20px; }
+            p { font-size: 14px; }
+            .nav-menu { gap: 1rem; }
+            .nav-link { font-size: 12px; }
+            .hero { padding: 40px 1rem; min-height: auto; }
+            .hero h1 { margin-bottom: 1rem; }
+            .section { padding: 40px 1rem; }
+            .section-title { margin-bottom: 2rem; }
+            .why-card, .team-member, .service-card, .project-showcase { padding: 1.5rem; }
+            .mission-box { padding: 1.5rem; }
+            .project-highlights { grid-template-columns: 1fr; }
+            .btn { padding: 11px 20px; font-size: 13px; }
+            .btn-large { padding: 12px 24px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="cursor: pointer;">Solana Green Energy</div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#project" class="nav-link">Power Plant</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+ 
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Powering India with Clean, Reliable Solar Energy</h1>
+            <p>Solana Green Energy Private Ltd. develops utility-scale ground-mounted solar plants and group captive energy solutions for industrial and commercial consumers across India.</p>
+            <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get a Project Consultation</button>
+        </div>
+    </section>
+ 
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-grid">
+                <div class="about-content">
+                    <p>Solana Green Energy Private Ltd. is a Hyderabad-based solar infrastructure company dedicated to building utility-scale, ground-mounted solar power plants for industrial and commercial consumers.</p>
+                    <p>We work closely with our clients to deliver <span class="highlight">group captive energy projects</span> that reduce dependence on conventional power and lower operational costs through clean, reliable solar energy.</p>
+                </div>
+                <div class="about-content">
+                    <p>Our approach is built on <span class="highlight">full-cycle project ownership</span> — from identifying and securing land, through feasibility and design, to engineering, construction, and grid commissioning.</p>
+                    <p>This integrated model allows us to deliver projects efficiently, manage risk at every stage, and give our clients a single point of accountability from concept to commissioning.</p>
+                </div>
+            </div>
+ 
+            <div class="mission-box">
+                <h3>Our Mission</h3>
+                <p>To accelerate India's transition to clean energy by developing dependable, large-scale solar infrastructure that delivers measurable cost savings and energy security to industrial and commercial businesses.</p>
+            </div>
+ 
+            <div class="team-section-divider">
+                <h3 class="team-subheading">Our Team</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-image">
+                            <div class="placeholder-avatar">SG</div>
+                        </div>
+                        <h3>Solar Development Expertise</h3>
+                        <p class="role">Project Development</p>
+                        <p>Led by professionals with extensive experience in utility-scale solar plant development, feasibility analysis, and project lifecycle management across India.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-image">
+                            <div class="placeholder-avatar">EPC</div>
+                        </div>
+                        <h3>EPC & Engineering Team</h3>
+                        <p class="role">Engineering & Construction</p>
+                        <p>Dedicated team handling detailed engineering design, equipment procurement, quality assurance, and on-site construction management.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-image">
+                            <div class="placeholder-avatar">GI</div>
+                        </div>
+                        <h3>Grid Integration Specialists</h3>
+                        <p class="role">Grid Connectivity</p>
+                        <p>Expert coordinators managing technical and regulatory work for grid connection, power evacuation, and substation coordination across all voltage levels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Why Choose Solana Green Energy</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="card-number">01</div>
+                    <h3>End-to-End Execution</h3>
+                    <p>One team accountable from land acquisition to commissioning</p>
+                </div>
+                <div class="why-card">
+                    <div class="card-number">02</div>
+                    <h3>Pan-India Capability</h3>
+                    <p>Proven processes for land, regulatory, and grid approvals across states</p>
+                </div>
+                <div class="why-card">
+                    <div class="card-number">03</div>
+                    <h3>Industrial-Grade Reliability</h3>
+                    <p>Built for the power demands of commercial and industrial consumers</p>
+                </div>
+                <div class="why-card">
+                    <div class="card-number">04</div>
+                    <h3>Grid Integration Expertise</h3>
+                    <p>In-house coordination across 33kV–132kV substations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">☀️</div>
+                    <h3>Solar Plant Development</h3>
+                    <p>We manage the complete lifecycle of utility-scale solar projects, including land acquisition, site feasibility studies, regulatory approvals, and final commissioning.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>EPC Services</h3>
+                    <p>Solana Green Energy handles the full technical execution of solar power plants, from detailed engineering design through equipment procurement to on-site construction.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔗</div>
+                    <h3>Group Captive Solutions</h3>
+                    <p>We structure and develop dedicated group captive solar power plants for industrial and commercial clients, enabling businesses to co-own or contract solar capacity directly.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Grid Integration</h3>
+                    <p>Our team manages the technical and coordination work required to connect solar plants to the grid across 33kV to 132kV voltage levels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <section class="section section-light" id="project">
+        <div class="container">
+            <h2 class="section-title">Featured Project</h2>
+            <div class="project-showcase">
+                <div class="project-header">
+                    <h3>10 MW Ground-Mounted Solar Project — Wanaparthy, Telangana</h3>
+                    <p>Solana Green Energy is developing a 10 MW utility-scale ground-mounted solar power plant in Wanaparthy, Telangana. The project is supported by ready, privately held land and is planned for grid integration at the 33 kV level.</p>
+                </div>
+                <div class="project-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-label">Capacity</div>
+                        <div class="highlight-value">10 MW</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-label">Location</div>
+                        <div class="highlight-value">Wanaparthy, Telangana</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-label">Land Status</div>
+                        <div class="highlight-value">Private land secured</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-label">Grid Connectivity</div>
+                        <div class="highlight-value">33 kV integration</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Build Your Solar Project</h2>
+            <p class="contact-intro">Whether you're exploring a group captive solar solution for your facility or evaluating a utility-scale project partnership, our team is ready to discuss your requirements.</p>
+            
+            <div class="contact-wrapper">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Your last name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Contact Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-large">Send Message</button>
+                    <p class="form-note">We'll get back to you within 24 hours</p>
+                </form>
+ 
+                <div class="contact-info">
+                    <h3>Contact Details</h3>
+                    <div class="info-item">
+                        <strong>Company</strong>
+                        <p>Solana Green Energy Private Ltd.</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Location</strong>
+                        <p>Jubilee Hills, Hyderabad, Telangana</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Phone</strong>
+                        <p><a href="tel:+919948144475">+91 99481 44475</a></p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Email</strong>
+                        <p><a href="mailto:solanagreentech@gmail.com">solanagreentech@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Solana Green Energy Private Ltd. All rights reserved.</p>
+            <p>Powering India's clean energy transition</p>
+        </div>
+    </footer>
+ 
+    <script>
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+ 
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+            const scrollPosition = window.scrollY + 100;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        });
+ 
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+ 
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+ 
+            function validateField(field, type) {
+                const value = field.value.trim();
+                if (!value) return false;
+                if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return false;
+                if (type === 'phone' && !/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value.replace(/\s/g, ''))) return false;
+                if (type === 'text' && value.length < 2) return false;
+                return true;
+            }
+ 
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateField(firstName, 'text') || !validateField(lastName, 'text') || !validateField(email, 'email') || !validateField(phone, 'phone')) return;
+                
+                const button = contactForm.querySelector('button[type="submit"]');
+                const originalText = button.textContent;
+                button.textContent = '✓ Message Sent!';
+                button.style.backgroundColor = '#2D5016';
+                button.disabled = true;
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = '';
+                    button.disabled = false;
+                }, 3000);
+                contactForm.reset();
+            });
+        }
+ 
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                ripple.style.cssText = `position: absolute; width: ${size}px; height: ${size}px; background: rgba(255, 255, 255, 0.5); border-radius: 50%; left: ${x}px; top: ${y}px; pointer-events: none; animation: ripple 0.6s ease-out;`;
+                button.style.position = 'relative';
+                button.style.overflow = 'hidden';
+                button.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+ 
+        console.log('✓ Website loaded successfully!');
+    </script>
+</body>
+</html>
+ 
